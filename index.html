@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tradesmart Supplies Limited</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --white:  #ffffff;
+    --off:    #f7f6f3;
+    --pearl:  #eeece7;
+    --navy:   #1a2640;
+    --gold:   #b8892e;
+    --gold2:  #d4a84b;
+    --text:   #2e3a4e;
+    --muted:  #7a8499;
+    --border: #e4e1d8;
+    --sh:     0 4px 24px rgba(26,38,64,0.08);
+    --sh2:    0 12px 48px rgba(26,38,64,0.13);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    background: rgba(255,255,255,0.94);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    height: 68px;
+    display: flex; align-items: center;
+    padding: 0 6vw;
+    justify-content: space-between;
+    transition: box-shadow .3s;
+  }
+  nav.scrolled { box-shadow: var(--sh); }
+
+  .logo {
+    display: flex; align-items: center; gap: 11px;
+    text-decoration: none;
+  }
+  .logo-mark {
+    width: 38px; height: 38px; border-radius: 9px;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px; font-weight: 800;
+    color: var(--gold2); flex-shrink: 0;
+  }
+  .logo-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px; font-weight: 700;
+    color: var(--navy); line-height: 1.25;
+  }
+  .logo-name small {
+    display: block; font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 10px; font-weight: 500; color: var(--gold);
+    letter-spacing: .08em; text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 13.5px; font-weight: 500;
+    color: var(--muted); text-decoration: none;
+    letter-spacing: .03em; transition: color .2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--navy); }
+  .nav-btn {
+    background: var(--navy) !important; color: var(--white) !important;
+    padding: 9px 22px !important; border-radius: 7px !important;
+    font-weight: 600 !important;
+  }
+  .nav-btn:hover { background: var(--gold) !important; color: var(--white) !important; }
+
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    cursor: pointer; background: none; border: none; padding: 4px;
+  }
+  .hamburger span {
+    display: block; width: 22px; height: 2px;
+    background: var(--navy); border-radius: 2px; transition: all .3s;
+  }
+  .drawer {
+    display: none; position: fixed;
+    inset: 68px 0 0 0; z-index: 199;
+    background: var(--white); padding: 28px 6vw;
+    flex-direction: column;
+    border-top: 1px solid var(--border);
+  }
+  .drawer.open { display: flex; }
+  .drawer a {
+    display: block; padding: 16px 0; font-size: 17px;
+    font-weight: 500; color: var(--text); text-decoration: none;
+    border-bottom: 1px solid var(--border); transition: color .2s;
+  }
+  .drawer a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  #home {
+    padding: 0;
+    background: var(--navy);
+    position: relative; overflow: hidden;
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: stretch;
+  }
+
+  /* Full-bleed banner image */
+  .hero-banner {
+    position: absolute; inset: 0; z-index: 0;
+    background: url('Container.webp') center center / cover no-repeat;
+  }
+  /* Dark gradient overlay so text stays readable */
+  .hero-banner::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(
+      105deg,
+      rgba(26,38,64,0.82) 0%,
+      rgba(26,38,64,0.55) 55%,
+      rgba(26,38,64,0.30) 100%
+    );
+  }
+
+  /* Geo shapes hidden — replaced by photo */
+  .hero-geo, .hero-circle1, .hero-circle2 { display: none; }
+
+  .hero-inner {
+    position: relative; z-index: 1;
+    max-width: 1160px; margin: 0 auto; width: 100%;
+    padding: 160px 6vw 90px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 70px; align-items: center;
+    flex: 1;
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(212,168,75,.18);
+    border: 1px solid rgba(212,168,75,.45);
+    padding: 5px 14px; border-radius: 100px;
+    font-size: 11px; font-weight: 600;
+    color: var(--gold2); letter-spacing: .1em;
+    text-transform: uppercase; margin-bottom: 22px;
+  }
+  .hero-tag::before {
+    content: ''; width: 5px; height: 5px;
+    background: var(--gold2); border-radius: 50%;
+    animation: blink 2s ease infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+  h1.hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4.5vw, 60px);
+    font-weight: 800; line-height: 1.1;
+    color: #ffffff; letter-spacing: -.02em;
+    margin-bottom: 22px;
+  }
+  h1.hero-title span {
+    color: var(--gold); position: relative; display: inline-block;
+  }
+  h1.hero-title span::after {
+    content: ''; position: absolute;
+    bottom: 2px; left: 0; right: 0;
+    height: 3px; background: var(--gold2);
+    border-radius: 2px; opacity: .35;
+  }
+
+  .hero-p {
+    font-size: 16px; line-height: 1.75;
+    color: rgba(255,255,255,.72); font-weight: 300;
+    max-width: 430px; margin-bottom: 36px;
+  }
+
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 28px; border-radius: 8px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px; font-weight: 600;
+    text-decoration: none; transition: all .22s;
+    cursor: pointer; border: none;
+  }
+  .btn-dark { background: var(--navy); color: var(--white); }
+  .btn-dark:hover {
+    background: var(--gold); color: var(--white);
+    transform: translateY(-2px); box-shadow: 0 8px 22px rgba(184,137,46,.28);
+  }
+  .btn-outline {
+    background: transparent; color: var(--navy);
+    border: 1.5px solid var(--border);
+  }
+  .btn-outline:hover {
+    border-color: var(--gold); color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .hero-cards {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+  .hcard {
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 16px; padding: 24px 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.25);
+    transition: transform .28s, box-shadow .28s;
+    color: #fff;
+  }
+  .hcard:hover { transform: translateY(-5px); box-shadow: 0 12px 40px rgba(0,0,0,0.35); }
+  .hcard:nth-child(2), .hcard:nth-child(4) { margin-top: 24px; }
+  .hcard-gold { border-top: 3px solid var(--gold2); }
+  .hcard-icon { font-size: 26px; margin-bottom: 12px; display: block; }
+  .hcard-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 800;
+    color: #ffffff; margin-bottom: 4px; line-height: 1;
+  }
+  .hcard-label { font-size: 12px; color: rgba(255,255,255,.65); line-height: 1.5; font-weight: 300; }
+
+  /* ── SECTION SHARED ── */
+  .section-wrap { max-width: 1160px; margin: 0 auto; padding: 0 6vw; }
+  section:not(#home) { padding: 90px 0; }
+
+  .label-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 14px;
+  }
+  .label-tag::before {
+    content: ''; width: 24px; height: 2px;
+    background: var(--gold); border-radius: 2px;
+  }
+  .section-h {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 3.2vw, 42px);
+    font-weight: 800; line-height: 1.15;
+    color: var(--navy); letter-spacing: -.02em;
+    margin-bottom: 16px;
+  }
+  .section-body {
+    font-size: 15.5px; line-height: 1.8;
+    color: var(--muted); font-weight: 300; max-width: 540px;
+  }
+  .divider { height: 1px; background: var(--border); max-width: 1160px; margin: 0 auto; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--white); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: start;
+  }
+  .about-body {
+    font-size: 15px; line-height: 1.85;
+    color: #596070; font-weight: 300; margin-bottom: 20px;
+  }
+  .pills {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 26px; margin-bottom: 30px;
+  }
+  .pill {
+    background: var(--off); border: 1px solid var(--border);
+    border-radius: 100px; padding: 6px 16px;
+    font-size: 12.5px; color: var(--text); font-weight: 500;
+    transition: all .2s; cursor: default;
+  }
+  .pill:hover { background: var(--navy); color: var(--white); border-color: var(--navy); }
+
+  .svc-list { display: flex; flex-direction: column; gap: 13px; }
+  .svc-row {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 20px 18px; border: 1px solid var(--border);
+    border-radius: 14px; background: var(--off);
+    transition: all .25s;
+  }
+  .svc-row:hover {
+    background: var(--white); border-color: var(--gold2);
+    box-shadow: var(--sh); transform: translateX(4px);
+  }
+  .svc-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    border-radius: 10px; background: var(--white);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .svc-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px; font-weight: 700;
+    color: var(--navy); margin-bottom: 4px;
+  }
+  .svc-desc { font-size: 13px; color: var(--muted); line-height: 1.55; font-weight: 300; }
+
+  .values-strip {
+    display: grid; grid-template-columns: repeat(4,1fr);
+    gap: 1px; background: var(--border);
+    border: 1px solid var(--border); border-radius: 16px;
+    overflow: hidden; margin-top: 60px;
+  }
+  .val-cell {
+    background: var(--white); padding: 30px 24px;
+    transition: background .22s;
+  }
+  .val-cell:hover { background: var(--off); }
+  .val-icon { font-size: 24px; margin-bottom: 12px; }
+  .val-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px; font-weight: 700;
+    color: var(--navy); margin-bottom: 6px;
+  }
+  .val-text { font-size: 12.5px; color: var(--muted); line-height: 1.55; font-weight: 300; }
+
+  /* ── FERI BAND ── */
+  .feri-band {
+    background: var(--navy);
+    padding: 70px 6vw;
+    position: relative; overflow: hidden;
+  }
+  .feri-band::before {
+    content: 'FERI';
+    position: absolute; right: -10px; top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 200px; font-weight: 800;
+    color: rgba(255,255,255,.03);
+    pointer-events: none; user-select: none; line-height: 1;
+  }
+  .feri-top {
+    max-width: 1160px; margin: 0 auto;
+    display: grid; grid-template-columns: auto 1fr;
+    gap: 48px; align-items: start; margin-bottom: 40px;
+  }
+  .feri-badge {
+    background: var(--gold); color: var(--white);
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 800;
+    padding: 14px 22px; border-radius: 12px;
+    letter-spacing: .05em; white-space: nowrap;
+  }
+  .feri-top h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px,2.4vw,28px); font-weight: 800;
+    color: var(--white); margin-bottom: 10px; line-height: 1.25;
+  }
+  .feri-top p { font-size: 14px; color: rgba(255,255,255,.5); line-height: 1.7; font-weight: 300; max-width: 560px; }
+  .feri-grid {
+    max-width: 1160px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4,1fr); gap: 16px;
+  }
+  .feri-card {
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 14px; padding: 24px 20px;
+    transition: all .25s;
+  }
+  .feri-card:hover {
+    background: rgba(184,137,46,.1);
+    border-color: rgba(212,168,75,.35);
+    transform: translateY(-4px);
+  }
+  .feri-mode {
+    font-size: 10px; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: var(--gold2); margin-bottom: 10px;
+  }
+  .feri-card h4 { font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 8px; }
+  .feri-card p { font-size: 12.5px; color: rgba(255,255,255,.42); line-height: 1.6; font-weight: 300; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--off); }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1.1fr;
+    gap: 72px; align-items: start;
+  }
+  .info-cards { display: flex; flex-direction: column; gap: 13px; margin-top: 34px; }
+  .info-card {
+    display: flex; gap: 15px; align-items: flex-start;
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 14px; padding: 19px 20px;
+    transition: all .22s;
+  }
+  .info-card:hover { border-color: var(--gold2); box-shadow: var(--sh); }
+  .ic-icon {
+    width: 42px; height: 42px; flex-shrink: 0;
+    border-radius: 10px; background: var(--off);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 19px;
+  }
+  .ic-label {
+    font-size: 10.5px; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 4px;
+  }
+  .ic-val { font-size: 13.5px; color: var(--text); line-height: 1.55; font-weight: 400; }
+
+  .cform {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 20px; padding: 42px 38px;
+    box-shadow: var(--sh);
+  }
+  .cform h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 800;
+    color: var(--navy); margin-bottom: 6px;
+  }
+  .cform > p { font-size: 14px; color: var(--muted); margin-bottom: 26px; font-weight: 300; }
+
+  .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .f-full { margin-bottom: 14px; }
+  .f-g { display: flex; flex-direction: column; }
+  .f-g label {
+    font-size: 11.5px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .07em;
+    color: var(--navy); margin-bottom: 7px;
+  }
+  .f-g input, .f-g select, .f-g textarea {
+    border: 1.5px solid var(--border); border-radius: 9px;
+    padding: 11px 15px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px; color: var(--text);
+    background: var(--off); outline: none; resize: none;
+    transition: border-color .2s, background .2s, box-shadow .2s;
+  }
+  .f-g input:focus, .f-g select:focus, .f-g textarea:focus {
+    border-color: var(--gold); background: var(--white);
+    box-shadow: 0 0 0 3px rgba(184,137,46,.1);
+  }
+  .f-submit {
+    width: 100%; padding: 14px;
+    background: var(--navy); color: var(--white);
+    border: none; border-radius: 9px;
+    font-family: 'Playfair Display', serif;
+    font-size: 15px; font-weight: 700;
+    cursor: pointer; margin-top: 6px;
+    transition: all .22s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .f-submit:hover {
+    background: var(--gold); transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(184,137,46,.28);
+  }
+
+  /* ── FOOTER ── */
+  footer { background: var(--navy); padding: 50px 6vw 28px; }
+  .footer-inner { max-width: 1160px; margin: 0 auto; }
+  .footer-top {
+    display: flex; justify-content: space-between;
+    align-items: flex-start; flex-wrap: wrap; gap: 32px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+    margin-bottom: 26px;
+  }
+  .footer-brand p {
+    font-size: 13px; color: rgba(255,255,255,.75);
+    line-height: 1.7; margin-top: 14px;
+    font-weight: 300; max-width: 280px;
+  }
+  .footer-cols { display: flex; gap: 56px; flex-wrap: wrap; }
+  .fcol h5 {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase;
+    color: rgba(255,255,255,.9); margin-bottom: 16px;
+  }
+  .fcol ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .fcol ul li a {
+    font-size: 13px; color: rgba(255,255,255,.72);
+    text-decoration: none; font-weight: 300; transition: color .2s;
+  }
+  .fcol ul li a:hover { color: var(--gold2); }
+  .footer-bottom {
+    display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 10px;
+  }
+  .footer-bottom p { font-size: 12px; color: rgba(255,255,255,.65); font-weight: 300; }
+  .footer-bottom a { color: var(--gold2); text-decoration: none; }
+
+  /* ── REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+  .reveal.on { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 960px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero-inner { grid-template-columns: 1fr; padding: 130px 5vw 70px; }
+    .hcard:nth-child(2), .hcard:nth-child(4) { margin-top: 0; }
+    .about-grid { grid-template-columns: 1fr; gap: 48px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+    .feri-top { grid-template-columns: 1fr; gap: 20px; }
+    .feri-grid { grid-template-columns: 1fr 1fr; }
+    .values-strip { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    #home { padding: 110px 5vw 60px; }
+    section:not(#home) { padding: 60px 0; }
+    .section-wrap { padding: 0 5vw; }
+    .feri-band { padding: 48px 5vw; }
+    .feri-grid { grid-template-columns: 1fr; gap: 12px; }
+    .hero-cards { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .f-row { grid-template-columns: 1fr; }
+    .cform { padding: 26px 18px; }
+    .footer-cols { gap: 32px; }
+    .values-strip { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#home" class="logo">
+    <div class="logo-mark">TS</div>
+    <div class="logo-name">Tradesmart Supplies<small>Limited — ZRA Licensed</small></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact" class="nav-btn">Contact Us</a></li>
+  </ul>
+  <button class="hamburger" id="ham" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="drawer" id="drawer">
+  <a href="#home"    onclick="closeDrawer()">Home</a>
+  <a href="#about"   onclick="closeDrawer()">About Us</a>
+  <a href="#contact" onclick="closeDrawer()">Contact Us</a>
+</div>
+
+<!-- HOME -->
+<section id="home">
+  <div class="hero-banner"></div>
+  <div class="hero-inner">
+    <div class="reveal">
+      <div class="hero-tag">ZRA Registered &amp; OGEFREM Accredited</div>
+      <h1 class="hero-title">
+        Clearing &amp; Forwarding<br>
+        <span>Done Right</span>
+      </h1>
+      <p class="hero-p">
+        Tradesmart Supplies Limited delivers seamless customs clearing, freight forwarding, logistics, and FERI/COD documentation connecting Zambia to the region and the world.
+      </p>
+      <div class="hero-actions">
+        <a href="#about" class="btn btn-dark">Learn About Us →</a>
+        <a href="#contact" class="btn btn-outline">Get a Quote</a>
+      </div>
+    </div>
+
+    <div class="hero-cards reveal" style="transition-delay:.13s">
+      <div class="hcard hcard-gold">
+        <span class="hcard-icon">🌍</span>
+        <div class="hcard-num">5+</div>
+        <div class="hcard-label">Countries served — Zambia, DRC, SA, Uganda, Mozambique &amp; Angola</div>
+      </div>
+      <div class="hcard">
+        <span class="hcard-icon">📋</span>
+        <div class="hcard-num">4</div>
+        <div class="hcard-label">FERI certificate types — Maritime, Road, Air &amp; Rail</div>
+      </div>
+      <div class="hcard">
+        <span class="hcard-icon">⏱️</span>
+        <div class="hcard-num">48h</div>
+        <div class="hcard-label">Average FERI processing from document submission</div>
+      </div>
+      <div class="hcard hcard-gold">
+        <span class="hcard-icon">🏛️</span>
+        <div class="hcard-num" style="font-size:17px;margin-bottom:6px">OGEFREM</div>
+        <div class="hcard-label">Official accredited partner for DRC cargo documentation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-wrap">
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="label-tag">About the Company</div>
+        <h2 class="section-h">Your Trusted Partner Since 2021</h2>
+        <p class="about-body">
+          Tradesmart Supplies Limited is a fully registered and ZRA licensed customs clearing and forwarding agent headquartered in Ndola, Zambia. Established in Chililabombwe, we have grown into a comprehensive logistics company serving clients across southern and eastern Africa.
+        </p>
+        <p class="about-body">
+          As an official partner of OGEFREM, we are authorised to process FERI certificates  mandatory for all shipments entering the Democratic Republic of Congo. Our vision is to provide comprehensive, eminent business solutions while building lasting partnerships across borders.
+        </p>
+        <div class="pills">
+          <span class="pill">Ndola Head Office</span>
+          <span class="pill">Kampala Office</span>
+          <span class="pill">ZRA Licensed</span>
+          <span class="pill">OGEFREM Accredited</span>
+          <span class="pill">Est. 2021</span>
+        </div>
+        <a href="#contact" class="btn btn-dark">Work With Us →</a>
+      </div>
+
+      <div class="svc-list reveal" style="transition-delay:.1s">
+        <div class="svc-row">
+          <div class="svc-icon">🛃</div>
+          <div>
+            <div class="svc-name">Customs Clearing</div>
+            <div class="svc-desc">Fast, compliant clearance through complex customs processes, handling all documentation on your behalf.</div>
+          </div>
+        </div>
+        <div class="svc-row">
+          <div class="svc-icon">📦</div>
+          <div>
+            <div class="svc-name">Freight Forwarding</div>
+            <div class="svc-desc">Efficient international shipping coordination  sea, air, and road freight tailored to your needs.</div>
+          </div>
+        </div>
+        <div class="svc-row">
+          <div class="svc-icon">🚛</div>
+          <div>
+            <div class="svc-name">Logistics &amp; Transportation</div>
+            <div class="svc-desc">Reliable land, air, and sea transport across borders with flexible routing and cargo tracking.</div>
+          </div>
+        </div>
+        <div class="svc-row">
+          <div class="svc-icon">📄</div>
+          <div>
+            <div class="svc-name">FERI / COD Documentation</div>
+            <div class="svc-desc">We handle all FERI and COD documentation for compliant cargo movement into the DRC and beyond.</div>
+          </div>
+        </div>
+        <div class="svc-row">
+          <div class="svc-icon">🔗</div>
+          <div>
+            <div class="svc-name">Supply Chain Management</div>
+            <div class="svc-desc">End-to-end solutions connecting suppliers, transporters, and customers seamlessly.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="values-strip reveal">
+      <div class="val-cell"><div class="val-icon">⚖️</div><div class="val-name">Equity</div><div class="val-text">Every client treated with equal fairness and respect</div></div>
+      <div class="val-cell"><div class="val-icon">🤝</div><div class="val-name">Integrity</div><div class="val-text">Trust built through honesty and transparency</div></div>
+      <div class="val-cell"><div class="val-icon">🎯</div><div class="val-name">Commitment</div><div class="val-text">Dedicated to delivering on every promise we make</div></div>
+      <div class="val-cell"><div class="val-icon">⚡</div><div class="val-name">Efficiency</div><div class="val-text">Optimised processes that save time and reduce costs</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FERI BAND -->
+<div class="feri-band reveal">
+  <div class="feri-top">
+    <div class="feri-badge">FERI &amp; COD</div>
+    <div>
+      <h2>Official OGEFREM Partner — DRC Import Certificates</h2>
+      <p>The FERI (Fiche Electronique de Renseignement à l'Importation) is mandatory for all cargo entering the Democratic Republic of Congo. We process all four certificate types  typically within 24–48 hours of receiving complete documentation.</p>
+    </div>
+  </div>
+  <div class="feri-grid">
+    <div class="feri-card"><div class="feri-mode">⚓ Maritime</div><h4>Sea Freight FERI</h4><p>Mandatory for all ocean shipments. Ensures customs compliance and cargo tracking at DRC ports.</p></div>
+    <div class="feri-card"><div class="feri-mode">🛣️ Road</div><h4>Road Transport FERI</h4><p>Required for road freight entering DRC. Guarantees smooth border crossing operations.</p></div>
+    <div class="feri-card"><div class="feri-mode">✈️ Air</div><h4>Air Cargo FERI</h4><p>Air shipments need FERI before landing in DRC. We process these swiftly to avoid delays.</p></div>
+    <div class="feri-card"><div class="feri-mode">🚂 Rail</div><h4>Rail Freight FERI</h4><p>For cargo moved by rail into DRC. Ensures documentation compliance at all border crossings.</p></div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-wrap">
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="label-tag">Get In Touch</div>
+        <h2 class="section-h">Let's Move Your Cargo Forward</h2>
+        <p class="section-body">Whether you need a quote, FERI processing, customs advice, or logistics support  our team is ready to help.</p>
+
+        <div class="info-cards">
+          <div class="info-card">
+            <div class="ic-icon">📍</div>
+            <div><div class="ic-label">Head Office — Zambia</div><div class="ic-val">Stand No 36, Emporium, 3rd Floor<br>Buteko Avenue, Ndola, Zambia</div></div>
+          </div>
+          <div class="info-card">
+            <div class="ic-icon">🏢</div>
+            <div><div class="ic-label">Uganda Office — Kampala</div><div class="ic-val">Block 640 Kyeyitabya Road, Kampala, Uganda</div></div>
+          </div>
+          <div class="info-card">
+            <div class="ic-icon">📞</div>
+            <div><div class="ic-label">Phone</div><div class="ic-val">+260 968 668 012</div></div>
+          </div>
+          <div class="info-card">
+            <div class="ic-icon">✉️</div>
+            <div><div class="ic-label">Email</div><div class="ic-val">andrew@tradesmartzm.com</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cform reveal" style="transition-delay:.12s">
+        <h3>Send a Message</h3>
+        <p>We'll get back to you within 24 hours.</p>
+        <div class="f-row">
+          <div class="f-g"><label>First Name</label><input type="text" placeholder="John"/></div>
+          <div class="f-g"><label>Last Name</label><input type="text" placeholder="Banda"/></div>
+        </div>
+        <div class="f-row">
+          <div class="f-g"><label>Email</label><input type="email" placeholder="john@company.com"/></div>
+          <div class="f-g"><label>Phone</label><input type="tel" placeholder="+260 9xx xxx xxx"/></div>
+        </div>
+        <div class="f-full f-g">
+          <label>Service Required</label>
+          <select>
+            <option value="">Select a service…</option>
+            <option>Customs Clearing</option>
+            <option>Freight Forwarding</option>
+            <option>Logistics &amp; Transportation</option>
+            <option>FERI / COD Documentation</option>
+            <option>Supply Chain Management</option>
+            <option>General Enquiry</option>
+          </select>
+        </div>
+        <div class="f-full f-g">
+          <label>Message</label>
+          <textarea rows="4" placeholder="Describe your shipment or enquiry…"></textarea>
+        </div>
+        <button class="f-submit" id="submitBtn">Send Message &nbsp;→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#home" class="logo" style="text-decoration:none">
+          <div class="logo-mark">TS</div>
+          <div class="logo-name" style="color:#fff">Tradesmart Supplies<small style="color:var(--gold2)">Limited</small></div>
+        </a>
+        <p>Your trusted partner for customs clearing, freight forwarding, and FERI documentation across southern and eastern Africa.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="fcol">
+          <h5>Navigation</h5>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="fcol">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="#about">Customs Clearing</a></li>
+            <li><a href="#about">Freight Forwarding</a></li>
+            <li><a href="#about">Transportation</a></li>
+            <li><a href="#about">FERI / COD Docs</a></li>
+            <li><a href="#about">Supply Chain</a></li>
+          </ul>
+        </div>
+        <div class="fcol">
+          <h5>Contact</h5>
+          <ul>
+            <li><a href="tel:+260968668012">+260 968 668 012</a></li>
+            <li><a href="mailto:andrew@tradesmartzm.com">andrew@tradesmartzm.com</a></li>
+            <li><a href="#contact">Ndola, Zambia</a></li>
+            <li><a href="#contact">Kampala, Uganda</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Tradesmart Supplies Limited. ZRA Licensed &amp; OGEFREM Accredited.</p>
+      <p>Built for <a href="https://tradesmartzm.com" target="_blank">tradesmartzm.com</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // nav scroll shadow
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // hamburger
+  let open = false;
+  document.getElementById('ham').addEventListener('click', () => {
+    open = !open;
+    document.getElementById('drawer').classList.toggle('open', open);
+    const s = document.querySelectorAll('#ham span');
+    if (open) {
+      s[0].style.transform = 'rotate(45deg) translate(5px,5px)';
+      s[1].style.opacity = '0';
+      s[2].style.transform = 'rotate(-45deg) translate(5px,-5px)';
+    } else { s.forEach(x => { x.style.transform=''; x.style.opacity=''; }); }
+  });
+  function closeDrawer() {
+    open = false;
+    document.getElementById('drawer').classList.remove('open');
+    document.querySelectorAll('#ham span').forEach(x => { x.style.transform=''; x.style.opacity=''; });
+  }
+
+  // scroll reveal
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // active nav highlight
+  const secs = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    secs.forEach(s => { if (window.scrollY >= s.offsetTop - 80) cur = s.id; });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+    });
+  });
+
+  // form submit feedback
+  document.getElementById('submitBtn').addEventListener('click', function () {
+    this.textContent = '✓ Message Sent!';
+    this.style.background = '#22c55e';
+    setTimeout(() => { this.innerHTML = 'Send Message &nbsp;→'; this.style.background = ''; }, 3000);
+  });
+</script>
+</body>
+</html>
