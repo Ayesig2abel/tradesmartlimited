@@ -198,8 +198,8 @@
     transform: translateY(-2px); box-shadow: 0 8px 22px rgba(184,137,46,.28);
   }
   .btn-outline {
-    background: transparent; color: var(--navy);
-    border: 1.5px solid var(--border);
+    background: transparent; color: var(--white);
+    border: 1.5px solid rgba(255,255,255,.55);
   }
   .btn-outline:hover {
     border-color: var(--gold); color: var(--gold);
@@ -360,9 +360,9 @@
     display: grid; grid-template-columns: repeat(4,1fr); gap: 16px;
   }
   .feri-card {
-    background: rgba(255,255,255,.05);
-    border: 1px solid rgba(255,255,255,.09);
-    border-radius: 14px; padding: 24px 20px;
+    background: rgba(255,255,255,.09);
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 14px; padding: 28px 22px;
     transition: all .25s;
   }
   .feri-card:hover {
@@ -371,12 +371,14 @@
     transform: translateY(-4px);
   }
   .feri-mode {
-    font-size: 10px; font-weight: 700;
+    font-size: 13px; font-weight: 700;
     letter-spacing: .12em; text-transform: uppercase;
     color: var(--gold2); margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
   }
-  .feri-card h4 { font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 8px; }
-  .feri-card p { font-size: 12.5px; color: rgba(255,255,255,.42); line-height: 1.6; font-weight: 300; }
+  .feri-mode .mode-icon { font-size: 28px; line-height: 1; text-transform: none; letter-spacing: 0; }
+  .feri-card h4 { font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+  .feri-card p { font-size: 14px; color: rgba(255,255,255,.7); line-height: 1.6; font-weight: 300; }
 
   /* ── CONTACT ── */
   #contact { background: var(--off); }
@@ -669,10 +671,10 @@
     </div>
   </div>
   <div class="feri-grid">
-    <div class="feri-card"><div class="feri-mode">⚓ Maritime</div><h4>Sea Freight FERI</h4><p>Mandatory for all ocean shipments. Ensures customs compliance and cargo tracking at DRC ports.</p></div>
-    <div class="feri-card"><div class="feri-mode">🛣️ Road</div><h4>Road Transport FERI</h4><p>Required for road freight entering DRC. Guarantees smooth border crossing operations.</p></div>
-    <div class="feri-card"><div class="feri-mode">✈️ Air</div><h4>Air Cargo FERI</h4><p>Air shipments need FERI before landing in DRC. We process these swiftly to avoid delays.</p></div>
-    <div class="feri-card"><div class="feri-mode">🚂 Rail</div><h4>Rail Freight FERI</h4><p>For cargo moved by rail into DRC. Ensures documentation compliance at all border crossings.</p></div>
+    <div class="feri-card"><div class="feri-mode"><span class="mode-icon">⚓</span> Maritime</div><h4>Sea Freight FERI</h4><p>Mandatory for all ocean shipments. Ensures customs compliance and cargo tracking at DRC ports.</p></div>
+    <div class="feri-card"><div class="feri-mode"><span class="mode-icon">🛣️</span> Road</div><h4>Road Transport FERI</h4><p>Required for road freight entering DRC. Guarantees smooth border crossing operations.</p></div>
+    <div class="feri-card"><div class="feri-mode"><span class="mode-icon">✈️</span> Air</div><h4>Air Cargo FERI</h4><p>Air shipments need FERI before landing in DRC. We process these swiftly to avoid delays.</p></div>
+    <div class="feri-card"><div class="feri-mode"><span class="mode-icon">🚂</span> Rail</div><h4>Rail Freight FERI</h4><p>For cargo moved by rail into DRC. Ensures documentation compliance at all border crossings.</p></div>
   </div>
 </div>
 
